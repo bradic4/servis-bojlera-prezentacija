@@ -1,0 +1,12 @@
+{
+  "name": "servis-bojlera-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "start": "node dev-server.mjs",
+    "build": "node --check dev-server.mjs && node --check assistant/data.js && node --check assistant/logic.js && node --check assistant/storage.js && node --check assistant/widget.js && node --check panel/panel.js",
+    "lint": "node --test assistant/logic.test.mjs",
+    "test": "node --test assistant/logic.test.mjs"
+  }
+}

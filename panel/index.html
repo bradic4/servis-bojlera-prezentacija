@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="sr-RS">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <meta name="bingbot" content="noindex, nofollow, noarchive" />
+  <title>[DEMONSTRACIJA] Poslovni panel — Servis Bojlera</title>
+  <link rel="icon" href="../img/favicon.ico" />
+  <link rel="stylesheet" href="../css/google-fonts.css" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="site-container">
+    <div class="site-container-wrap">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="title-area">
+            <p class="site-title"><a href="../index.html">Popravka Bojlera</a></p>
+            <p class="site-description">POSLOVNI PANEL — EVIDENCIJA PRIJAVA (DEMONSTRACIJA)</p>
+          </div>
+          <div class="header-banner">
+            <a href="../index.html" aria-label="Nazad na početnu stranicu Servis Bojlera">
+              <img src="../img/servis-bojlera-bez-beline.png" alt="Servis Popravka Bojlera" width="1138" height="154" />
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <nav class="panel-nav" aria-label="Navigacija poslovnog panela">
+        <div class="panel-nav-left">
+          <a class="nav-link nav-back" href="../index.html">&larr; Početna sajta</a>
+          <button type="button" class="nav-tab is-active" data-quick-status="all">Sve prijave</button>
+          <button type="button" class="nav-tab" data-quick-status="novi">Novi</button>
+          <button type="button" class="nav-tab" data-quick-status="zakazan">Zakazano</button>
+          <button type="button" class="nav-tab" data-quick-status="u_toku">U toku</button>
+          <button type="button" class="nav-tab" data-quick-status="zavrsen">Završeno</button>
+        </div>
+        <div class="panel-nav-actions">
+          <button type="button" class="btn btn-dark" id="btn-export-csv">Izvoz CSV</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-open">Vrati početne podatke</button>
+        </div>
+      </nav>
+
+      <main class="panel-main" id="main-content">
+        <div class="panel-heading-row">
+          <div>
+            <h1 class="entry-title">Pregled servisnih prijava</h1>
+            <p class="panel-subtitle">Upravljanje pristiglim zahtevima, raspoređivanje majstora i praćenje statusa intervencija (lokalno skladište pregledača).</p>
+          </div>
+          <div id="panel-toast" class="panel-toast" role="status" aria-live="polite" hidden></div>
+        </div>
+
+        <section class="stats-grid" aria-label="Statistika prijava" id="stats-grid"></section>
+
+        <section class="filters-bar" aria-label="Filteri i pretraga">
+          <div class="filter-field filter-search">
+            <label for="filter-search">Pretraga</label>
+            <input id="filter-search" type="search" placeholder="Broj prijave, klijent, adresa, marka, majstor..." autocomplete="off" />
+          </div>
+          <div class="filter-field">
+            <label for="filter-city">Grad</label>
+            <select id="filter-city">
+              <option value="all">Svi gradovi</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-service">Vrsta usluge</label>
+            <select id="filter-service">
+              <option value="all">Sve usluge</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-urgency">Hitnost</label>
+            <select id="filter-urgency">
+              <option value="all">Sve hitnosti</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status">
+              <option value="all">Svi statusi</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-clear-filters">Poništi filtere</button>
+          </div>
+        </section>
+
+        <section class="workspace-grid" aria-label="Lista i detalji prijava">
+          <div class="list-pane">
+            <div class="pane-header">
+              <h2 class="pane-title">Pristigli zahtevi (<span id="visible-count">0</span>)</h2>
+            </div>
+            <div id="request-list" class="request-list" data-testid="request-list"></div>
+          </div>
+
+          <aside class="detail-pane" aria-label="Detalji izabrane prijave">
+            <div class="pane-header">
+              <h2 class="pane-title" id="detail-pane-title">Detalji prijave</h2>
+            </div>
+            <div id="request-detail" class="request-detail" data-testid="request-detail"></div>
+          </aside>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Autorska prava &#xA9;&nbsp;2026 &middot; Servis Bojlera &middot; Demonstracioni poslovni panel (lokalni podaci)</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Potvrda vraćanja početnih podataka -->
+  <div class="modal-backdrop" id="reset-modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+      <h2 id="reset-modal-title">Vraćanje početnih demonstracionih podataka</h2>
+      <p>Ova radnja će vratiti početni skup demonstracionih prijava i ukloniti sve naknadno dodate prijave i izmene iz lokalnog skladišta pregledača.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="btn-reset-cancel">Odustani</button>
+        <button type="button" class="btn btn-danger" id="btn-reset-confirm">Potvrdi vraćanje</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="demo-notice">
+    <span>DEMONSTRACIONI POSLOVNI PANEL &mdash; prikazani su isključivo izmišljeni lokalni podaci u pregledaču.</span>
+    <a href="../index.html">&larr; Nazad na sajt</a>
+  </div>
+
+  <script src="../assistant/data.js"></script>
+  <script src="../assistant/logic.js"></script>
+  <script src="../assistant/storage.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
